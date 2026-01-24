@@ -5,11 +5,10 @@ import org.hibernate.SessionFactory;
 import org.javarush.dao.InitEntityDAO;
 import org.javarush.dao.entity_dao.ActorDAO;
 import org.javarush.dao.entity_dao.AddressDAO;
-import org.javarush.entity.Address;
-import org.javarush.entity.City;
-import org.javarush.entity.Customer;
-import org.javarush.entity.Store;
+import org.javarush.entity.*;
 import org.javarush.repository.RepositoryFactoryDB;
+
+import java.time.LocalDateTime;
 
 public class EntityService {
     private final InitEntityDAO initEntityDAO;
@@ -45,6 +44,18 @@ public class EntityService {
 
             session.getTransaction().commit();
             return customer;
+        }
+    }
+
+    public void returnFilmToStore() {
+        try (Session session = sessionFactory.getCurrentSession()){
+            session.beginTransaction();
+
+            Rental rental = initEntityDAO.getRentalDAO().getAnyReturnedFilm();
+            rental.setReturnDate(LocalDateTime.now());
+            initEntityDAO.getRentalDAO().save(rental);
+
+            session.getTransaction().commit();
         }
     }
 

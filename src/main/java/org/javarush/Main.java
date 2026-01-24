@@ -14,8 +14,11 @@ public class Main {
         InitEntityDAO initEntityDAO = new InitEntityDAO(sessionFactory);
         EntityService entityService = new EntityService(initEntityDAO, sessionFactory);
 
-        Customer customer = entityService.createCustomer();
-        System.out.println("Customer created with id=" + customer.getId());
+        //Customer customer = entityService.createCustomer();
+        //System.out.println("Customer created with id=" + customer.getId());
+
+        entityService.returnFilmToStore();
+        System.out.println("Customer returned Film");
 
     }
 }

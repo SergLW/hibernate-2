@@ -8,6 +8,7 @@ import org.javarush.dao.entity_dao.AddressDAO;
 import org.javarush.entity.*;
 import org.javarush.repository.RepositoryFactoryDB;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class EntityService {
@@ -25,20 +26,20 @@ public class EntityService {
             Store store = initEntityDAO.getStoreDAO().getItems(0, 1).get(0);
             City city = initEntityDAO.getCityDAO().getByName("Kragujevac");
             Address address = new Address();
-            address.setAddress("Inline str, 48");
-            address.setPhone("777-999-999");
+            address.setAddress("Infinity str, 48");
+            address.setPhone("777-999-888");
             address.setCity(city);
-            address.setDistrict("district");
+            address.setDistrict("district new");
             initEntityDAO.getAddressDAO().save(address);
 
             Customer customer = new Customer();
             customer.setStore(store);
             customer.setActive(true);
-            customer.setEmail("test@test.com");
+            customer.setEmail("test1@test1.com");
             customer.setAddress(address);
             customer.setStore(store);
-            customer.setFirstName("Vasiliy");
-            customer.setLastName("Prtrov");
+            customer.setFirstName("Kolli");
+            customer.setLastName("Stafford");
 
             initEntityDAO.getCustomerDAO().save(customer);
 
@@ -60,5 +61,36 @@ public class EntityService {
     }
 
 
+    public void customerRentInventory(Customer customer) {
+        try (Session session = sessionFactory.getCurrentSession()){
+            session.beginTransaction();
 
+            Film film = initEntityDAO.getFilmDAO().getFirstAvailableFilmForRent();
+            Store store = initEntityDAO.getStoreDAO().getItems(0, 1).get(0);
+
+            Inventory inventory = new Inventory();
+            inventory.setFilm(film);
+            inventory.setStore(store);
+            initEntityDAO.getInventoryDAO().save(inventory);
+
+            Staff staff = store.getStaff();
+
+            Rental rental = new Rental();
+            rental.setCustomer(customer);
+            rental.setRentalDate(LocalDateTime.now());
+            rental.setInventory(inventory);
+            rental.setStaff(staff);
+            initEntityDAO.getRentalDAO().save(rental);
+
+            Payment payment = new Payment();
+            payment.setRental(rental);
+            payment.setPaymentDate(LocalDateTime.now());
+            payment.setStaff(staff);
+            payment.setCustomer(customer);
+            payment.setAmount(BigDecimal.valueOf(55.77));
+            initEntityDAO.getPaymentDAO().save(payment);
+
+            session.getTransaction().commit();
+        }
+    }
 }

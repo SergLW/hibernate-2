@@ -1,16 +1,60 @@
 package org.javarush.entity;
-@jakarta.persistence.Entity
-@jakarta.persistence.Table(name = "store")
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "store", schema = "movie")
 public class Store {
-@jakarta.persistence.Id
-@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
-@jakarta.persistence.Column(name = "store_id", columnDefinition = "tinyint UNSIGNED not null")
-private java.lang.Short id;
 
-public java.lang.Short getId() {
-  return id;
-}public void setId(java.lang.Short id) {
-  this.id = id;
-}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "store_id")
+    private Byte id;
 
+    @OneToOne
+    @JoinColumn(name = "manager_staff_id")
+    private Staff staff;
+
+    @OneToOne
+    @JoinColumn(name = "address_id")
+    private Address address;
+
+    @UpdateTimestamp
+    @Column(name = "last_update")
+    private LocalDateTime lastUpdate;
+
+    public Byte getId() {
+        return id;
+    }
+
+    public void setId(Byte id) {
+        this.id = id;
+    }
+
+    public Staff getStaff() {
+        return staff;
+    }
+
+    public void setStaff(Staff staff) {
+        this.staff = staff;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
+    public LocalDateTime getLastUpdate() {
+        return lastUpdate;
+    }
+
+    public void setLastUpdate(LocalDateTime lastUpdate) {
+        this.lastUpdate = lastUpdate;
+    }
 }

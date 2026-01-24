@@ -1,16 +1,19 @@
 package org.javarush.repository;
 
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.cfg.Environment;
+import org.javarush.dao.InitEntityDAO;
 import org.javarush.entity.*;
 
 import java.util.Properties;
 
-public class RepositoryDB {
-    private static RepositoryDB instance;
+public class RepositoryFactoryDB {
+    private static RepositoryFactoryDB instance;
     private final SessionFactory sessionFactory;
-    private RepositoryDB() {
+
+    private RepositoryFactoryDB() {
         Properties properties = new Properties();
         properties.put(Environment.DRIVER, "com.p6spy.engine.spy.P6SpyDriver");
         properties.put(Environment.URL, "jdbc:p6spy:mysql://localhost:3306/movie");
@@ -36,11 +39,15 @@ public class RepositoryDB {
                 .addAnnotatedClass(Staff.class)
                 .addAnnotatedClass(Store.class)
                 .buildSessionFactory();
+
     }
     public static SessionFactory getSessionFactory() {
         if (instance == null) {
-            instance = new RepositoryDB();
+            instance = new RepositoryFactoryDB();
         }
         return instance.sessionFactory;
     }
+
+
+
 }

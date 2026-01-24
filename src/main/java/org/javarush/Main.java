@@ -1,13 +1,21 @@
 package org.javarush;
 
 import org.hibernate.Session;
-import org.javarush.repository.RepositoryDB;
+import org.hibernate.SessionFactory;
+import org.javarush.dao.InitEntityDAO;
+import org.javarush.entity.Customer;
+import org.javarush.repository.RepositoryFactoryDB;
+import org.javarush.service.EntityService;
 
 public class Main {
 
     public static void main(String[] args) {
-        try (Session session = RepositoryDB.getSessionFactory().openSession()) {
-            System.out.println("Session opened");
-        }
+        SessionFactory sessionFactory = RepositoryFactoryDB.getSessionFactory();
+        InitEntityDAO initEntityDAO = new InitEntityDAO(sessionFactory);
+        EntityService entityService = new EntityService(initEntityDAO, sessionFactory);
+
+        Customer customer = entityService.createCustomer();
+        System.out.println("Customer created with id=" + customer.getId());
+
     }
 }
